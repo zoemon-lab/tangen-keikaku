@@ -1,0 +1,27 @@
+{
+  "name": "タンゲンケイカク｜単元計画と年間計画",
+  "short_name": "タンゲンケイカク",
+  "description": "単元ごとに、毎時のめあて・主な学習活動・評価の観点（知・思・態）と方法・教科書ページを表で入力。時数を足すと年間計画に自動で並び、月ごとの授業数から何月に何の単元かが決まります。観点の抜け・標準時数との差もひと目で。単元計画表・年間指導計画",
+  "id": "/tangen-keikaku/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#4338ca",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
