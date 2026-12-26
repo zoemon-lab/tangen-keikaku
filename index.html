@@ -198,7 +198,7 @@ function demoUnits(){const mk=(name,h,rows,goal)=>({id:uid(),name,h,goal:goal||'
 function defaults(){return {v:1,plans:[{id:'p1',name:'お試し 中1数学',std:140,wk:4,weeks:WEEKS.slice(),units:demoUnits()}],cur:'p1',tab:'year',uid:null}}
 let S=defaults();
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('保存できませんでした')}}
 const P=()=>S.plans.find(p=>p.id===S.cur)||S.plans[0];
 const uh=u=>Math.max(+u.h||0,u.rows.length);
 const monthLessons=p=>p.weeks.map(w=>(+w||0)*(+p.wk||0));
@@ -253,7 +253,7 @@ const ACT={
     <table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr><th style="border:.3mm solid #000;background:#eee;width:52mm">単元</th><th style="border:.3mm solid #000;background:#eee;width:12mm">時数</th>${MON.map((m,i)=>`<th style="border:.3mm solid #000;background:#eee">${m}月<br><span style="font-weight:400">${A.ml[i]}h</span></th>`).join('')}<th style="border:.3mm solid #000;background:#eee;width:30mm">評価</th></tr>
     ${A.res.map(({u,i,mon})=>{const c=kCount(u);const mm=new Map(mon);return `<tr><td style="border:.3mm solid #000;padding:1mm 2mm"><b>${esc(u.name)}</b>${u.goal?`<div style="font-size:7.5pt">${esc(u.goal)}</div>`:''}</td><td style="border:.3mm solid #000;text-align:center">${uh(u)}</td>${MON.map((_,mi)=>`<td style="border:.3mm solid #000;text-align:center;${mm.has(mi)?`background:${COL[i%COL.length]}33;font-weight:800`:''}">${mm.has(mi)?mm.get(mi):''}</td>`).join('')}<td style="border:.3mm solid #000;text-align:center">知${c.知} 思${c.思} 態${c.態}</td></tr>`}).join('')}</table></div>`,'A4 landscape')},
   exp(){download(`単元計画_${P().name}.json`,JSON.stringify({app:'tangen-keikaku',plan:P()}))},
-  async imp(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parsef.text;if(j.app!=='tangen-keikaku')throw 0;const p=j.plan;p.id=uid();S.plans.push(p);S.cur=p.id;save();render();toast('読みこみました')}catch(e){toast('読みこめませんでした')}},
+  async imp(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parse(f.text);if(j.app!=='tangen-keikaku')throw 0;const p=j.plan;p.id=uid();S.plans.push(p);S.cur=p.id;render();save()&&toast('読みこみました')}catch(e){toast('読みこめませんでした')}},
   dupPlan(){const p=clone(P());p.id=uid();p.name+=' (コピー)';S.plans.push(p);S.cur=p.id;save();render();toast('複製しました')},
   async delPlan(){if(S.plans.length<2)return toast('1つ以上必要です');if(await confirmBox(`「${P().name}」を消しますか？`,'消す','warn')){S.plans=S.plans.filter(x=>x!==P());S.cur=S.plans[0].id;save();render()}}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;save();render();return}const p=P();
